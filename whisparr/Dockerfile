@@ -14,7 +14,7 @@ ENV XDG_CONFIG_HOME="/config/xdg"
 RUN \
   apk add --no-cache \
     icu-libs=78.1-r0 \
-    sqlite-libs=3.53.4-r0 \
+    sqlite-libs=3.54.1-r0 \
     xmlstarlet=1.6.1-r2 \
   \
   && if [ "${BUILD_ARCH}" = "aarch64" ]; then WHISPARR_ARCH="arm64"; \
