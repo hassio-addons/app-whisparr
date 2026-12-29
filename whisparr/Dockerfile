@@ -13,9 +13,9 @@ ENV XDG_CONFIG_HOME="/config/xdg"
 # hadolint ignore=DL3003,DL3042
 RUN \
   apk add --no-cache \
-    icu-libs=78.1-r0 \
+    icu-libs=78.3-r0 \
     sqlite-libs=3.54.1-r1 \
-    xmlstarlet=1.6.1-r2 \
+    xmlstarlet=1.7.0-r0 \
   \
   && if [ "${BUILD_ARCH}" = "aarch64" ]; then WHISPARR_ARCH="arm64"; \
   elif [ "${BUILD_ARCH}" = "amd64" ]; then WHISPARR_ARCH="x64"; fi \
