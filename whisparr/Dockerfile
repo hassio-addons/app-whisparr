@@ -12,27 +12,27 @@ ARG BUILD_VERSION=dev
 ENV XDG_CONFIG_HOME="/config/xdg"
 # hadolint ignore=DL3003,DL3042
 RUN \
-  apk add --no-cache \
-    icu-libs=78.3-r0 \
-    sqlite-libs=3.54.1-r2 \
-    xmlstarlet=1.7.0-r0 \
-  \
-  && if [ "${BUILD_ARCH}" = "aarch64" ]; then WHISPARR_ARCH="arm64"; \
-  elif [ "${BUILD_ARCH}" = "amd64" ]; then WHISPARR_ARCH="x64"; fi \
-  \
-  && curl -J -L -o /tmp/whisparr.tar.gz \
-      "https://github.com/Whisparr/Whisparr/releases/download/v${WHISPARR_VERSION}/Whisparr.${WHISPARR_VERSION}.linux-musl-${WHISPARR_ARCH}.tar.gz" \
-  && mkdir -p /opt/bin \
-  && tar zxvf \
-      /tmp/whisparr.tar.gz \
-      --strip 1 -C /opt/bin \
-  \
-  && echo -e "UpdateMethod=docker\nBranch=master\nPackageVersion=${BUILD_VERSION}\nPackageAuthor=Home Assistant Community Apps" \
-    > /opt/package_info \
-  \
-  && rm -f -r \
-    /tmp/* \
-    /opt/bin/Whisparr.Update
+    apk add --no-cache \
+        icu-libs=78.3-r0 \
+        sqlite-libs=3.54.1-r2 \
+        xmlstarlet=1.7.0-r0 \
+    \
+    && if [ "${BUILD_ARCH}" = "aarch64" ]; then WHISPARR_ARCH="arm64"; \
+    elif [ "${BUILD_ARCH}" = "amd64" ]; then WHISPARR_ARCH="x64"; fi \
+    \
+    && curl -J -L -o /tmp/whisparr.tar.gz \
+        "https://github.com/Whisparr/Whisparr/releases/download/v${WHISPARR_VERSION}/Whisparr.${WHISPARR_VERSION}.linux-musl-${WHISPARR_ARCH}.tar.gz" \
+    && mkdir -p /opt/bin \
+    && tar zxvf \
+        /tmp/whisparr.tar.gz \
+        --strip 1 -C /opt/bin \
+    \
+    && echo -e "UpdateMethod=docker\nBranch=master\nPackageVersion=${BUILD_VERSION}\nPackageAuthor=Home Assistant Community Apps" \
+        > /opt/package_info \
+    \
+    && rm -f -r \
+        /tmp/* \
+        /opt/bin/Whisparr.Update
 
 # Copy root filesystem
 COPY rootfs /
